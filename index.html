@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>손글씨 숫자 인식기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>손글씨 숫자 인식기</h1>
+      <p class="hint">검은 칸에 0부터 9까지 숫자 하나를 그려 보세요. 손을 떼면 인식합니다.</p>
+    </header>
+
+    <div class="workspace">
+      <div class="pad">
+        <canvas id="pad" width="280" height="280"
+                aria-label="숫자를 그리는 칸"></canvas>
+        <button id="clear" type="button">지우기 <kbd>Esc</kbd></button>
+      </div>
+
+      <section class="result" aria-live="polite">
+        <div class="guess">
+          <span id="digit" class="digit">?</span>
+          <span id="confidence" class="confidence">숫자를 그려 주세요</span>
+        </div>
+        <ol id="bars" class="bars" aria-label="숫자별 확률"></ol>
+      </section>
+    </div>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <script src="model.js"></script>
+  <script src="digit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
